@@ -7,7 +7,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -231,12 +231,12 @@ fun SpaceBottomNav(navController: NavController) {
             )
         )
         NavigationBarItem(
-            icon = { Icon(Icons.Default.Person, contentDescription = "Profil") },
-            label = { Text("Profil") },
-            selected = currentRoute == Routes.PROFILE,
+            icon = { Icon(Icons.Default.PhotoLibrary, contentDescription = "Galeria") },
+            label = { Text("Galeria") },
+            selected = currentRoute == Routes.GALLERY,
             onClick = {
-                if (currentRoute != Routes.PROFILE) {
-                    navController.navigate(Routes.PROFILE)
+                if (currentRoute != Routes.GALLERY) {
+                    navController.navigate(Routes.GALLERY)
                 }
             },
             colors = NavigationBarItemDefaults.colors(
