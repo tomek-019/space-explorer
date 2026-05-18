@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikona Space Explorer — rakieta na tle kosmosu -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- gwiazdy w tle -->
+    <path android:fillColor="#FFFFFF" android:pathData="M20,20 a2,2 0 1,1 0.01,0 Z" android:fillAlpha="0.8"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M80,15 a1.5,1.5 0 1,1 0.01,0 Z" android:fillAlpha="0.9"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M90,40 a1,1 0 1,1 0.01,0 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15,70 a1.5,1.5 0 1,1 0.01,0 Z" android:fillAlpha="0.7"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M88,75 a2,2 0 1,1 0.01,0 Z" android:fillAlpha="0.6"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M30,90 a1,1 0 1,1 0.01,0 Z"/>
+    <path android:fillColor="#00E5FF" android:pathData="M70,88 a1.5,1.5 0 1,1 0.01,0 Z" android:fillAlpha="0.8"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M45,18 a1,1 0 1,1 0.01,0 Z" android:fillAlpha="0.5"/>
+
+    <!-- kadłub rakiety (cyan) -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="
+            M54,22
+            C54,22 62,30 64,46
+            L64,66
+            L44,66
+            L44,46
+            C46,30 54,22 54,22 Z"/>
+
+    <!-- okno rakiety (ciemne z refleksem) -->
+    <path
+        android:fillColor="#0A0E1A"
+        android:pathData="M54,38 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,36 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"
+        android:fillAlpha="0.4"/>
+
+    <!-- lewe skrzydlo -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M44,58 L34,70 L44,68 Z"/>
+
+    <!-- prawe skrzydlo -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M64,58 L74,70 L64,68 Z"/>
+
+    <!-- dysza / ogon -->
+    <path
+        android:fillColor="#1A1F33"
+        android:pathData="M46,66 L46,72 L62,72 L62,66 Z"/>
+
+    <!-- plomien silnika (pomaranczowy gradient efekt) -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M48,72 C48,72 50,82 54,86 C58,82 60,72 60,72 Z"
+        android:fillAlpha="0.9"/>
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M50,72 C50,72 52,79 54,82 C56,79 58,72 58,72 Z"
+        android:fillAlpha="0.8"/>
+
+</vector>
