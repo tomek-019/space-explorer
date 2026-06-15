@@ -79,7 +79,7 @@ public final class LessonDao_Impl implements LessonDao {
   }
 
   @Override
-  public Object insert(final Lesson lesson, final Continuation<? super Long> $completion) {
+  public Object insert(final Lesson lesson, final Continuation<? super Long> arg1) {
     return CoroutinesRoom.execute(__db, true, new Callable<Long>() {
       @Override
       @NonNull
@@ -93,12 +93,12 @@ public final class LessonDao_Impl implements LessonDao {
           __db.endTransaction();
         }
       }
-    }, $completion);
+    }, arg1);
   }
 
   @Override
   public Object updateCompletedStatus(final int lessonId, final boolean isCompleted,
-      final Continuation<? super Unit> $completion) {
+      final Continuation<? super Unit> arg2) {
     return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
       @Override
       @NonNull
@@ -122,7 +122,7 @@ public final class LessonDao_Impl implements LessonDao {
           __preparedStmtOfUpdateCompletedStatus.release(_stmt);
         }
       }
-    }, $completion);
+    }, arg2);
   }
 
   @Override
@@ -184,7 +184,7 @@ public final class LessonDao_Impl implements LessonDao {
   }
 
   @Override
-  public Object getLessonById(final int id, final Continuation<? super Lesson> $completion) {
+  public Object getLessonById(final int id, final Continuation<? super Lesson> arg1) {
     final String _sql = "SELECT * FROM lessons WHERE id = ?";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
     int _argIndex = 1;
@@ -237,7 +237,7 @@ public final class LessonDao_Impl implements LessonDao {
           _statement.release();
         }
       }
-    }, $completion);
+    }, arg1);
   }
 
   @NonNull
