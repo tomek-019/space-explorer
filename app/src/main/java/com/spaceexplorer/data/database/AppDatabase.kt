@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 @Database(
     entities = [User::class, Lesson::class, Quiz::class, QuizQuestion::class, QuizResult::class],
-    version = 18,
+    version = 19,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -63,7 +63,7 @@ abstract class AppDatabase : RoomDatabase() {
     private suspend fun prepopulate() {
         // --- LESSONS (12 TOTAL) ---
 
-        val l1 = lessonDao().insert(Lesson(title = "Układ Słoneczny", description = "Nasz układ składa się ze Słońca i ośmiu planet krążących po orbitach. Słońce to centralna gwiazda, która grawitacyjnie wiąże wszystkie obiekty, od olbrzymich planet po małe ziarnka pyłu.", imageRes = "https://www.nasa.gov/wp-content/uploads/2023/03/solar-system.jpg")).toInt()
+        val l1 = lessonDao().insert(Lesson(title = "Układ Słoneczny", description = "Nasz układ składa się ze Słońca i ośmiu planet krążących po orbitach. Słońce to centralna gwiazda, która grawitacyjnie wiąże wszystkie obiekty, od olbrzymich planet po małe ziarnka pyłu.", imageRes = "https://images-assets.nasa.gov/image/PIA11800/PIA11800~medium.jpg")).toInt()
         val l2 = lessonDao().insert(Lesson(title = "Czarne Dziury", description = "Regiony czasoprzestrzeni, gdzie grawitacja jest tak silna, że nic nie może uciec, nawet światło. Powstają po zapadnięciu się masywnych gwiazd pod własnym ciężarem.", imageRes = "https://images-assets.nasa.gov/image/PIA23122/PIA23122~medium.jpg")).toInt()
         val l3 = lessonDao().insert(Lesson(title = "Księżyc", description = "Jedyny naturalny satelita Ziemi. Wpływa na pływy oceaniczne i stabilizuje nachylenie osi naszej planety, co ma kluczowe znaczenie dla klimatu.", imageRes = "https://images-assets.nasa.gov/image/as11-44-6551/as11-44-6551~medium.jpg")).toInt()
         val l4 = lessonDao().insert(Lesson(title = "Mars", description = "Czwarta planeta od Słońca, znana jako Czerwona Planeta z powodu tlenku żelaza na jej powierzchni. Posiada najwyższy wulkan w układzie - Olympus Mons oraz ogromne kaniony.", imageRes = "https://images-assets.nasa.gov/image/PIA02653/PIA02653~medium.jpg")).toInt()
@@ -72,7 +72,7 @@ abstract class AppDatabase : RoomDatabase() {
         val l7 = lessonDao().insert(Lesson(title = "Jowisz", description = "Największa planeta w układzie. Gazowy olbrzym z charakterystyczną Wielką Czerwona Plamą - gigantycznym antycyklonem szalejącym od stuleci.", imageRes = "https://images-assets.nasa.gov/image/PIA04866/PIA04866~medium.jpg")).toInt()
         val l8 = lessonDao().insert(Lesson(title = "Saturn", description = "Planeta słynąca z rozległych pierścieni zbudowanych z brył lodu i skał. Jest mniej gęsta niż woda, co oznacza, że mogłaby unosić się na jej powierzchni.", imageRes = "https://images-assets.nasa.gov/image/PIA08361/PIA08361~medium.jpg")).toInt()
         val l9 = lessonDao().insert(Lesson(title = "Ewolucja Gwiazd", description = "Cykl życia gwiazdy: od mgławicy, przez ciąg główny, po białego karła, gwiazdę neutronową lub czarną dziurę, zależnie od jej masy początkowej.", imageRes = "https://images-assets.nasa.gov/image/PIA15415/PIA15415~medium.jpg")).toInt()
-        val l10 = lessonDao().insert(Lesson(title = "Komety", description = "Obiekty z lodu i pyłu krążące po wydłużonych orbitach. Zbliżając się do Słońca, lód paruje, tworząc charakterystyczny, świecący warkocz.", imageRes = "https://images-assets.nasa.gov/image/PIA00122/PIA00122~medium.jpg")).toInt()
+        val l10 = lessonDao().insert(Lesson(title = "Komety", description = "Obiekty z lodu i pyłu krążące po wydłużonych orbitach. Zbliżając się do Słońca, lód paruje, tworząc charakterystyczny, świecący warkocz.", imageRes = "https://images-assets.nasa.gov/image/PIA21223/PIA21223~orig.jpg")).toInt()
         val l11 = lessonDao().insert(Lesson(title = "Droga Mleczna", description = "Nasz dom we wszechświecie. Zawiera około 200-400 miliardów gwiazd i ma średnicę około 100 000 lat świetlnych. My znajdujemy się w Ramieniu Oriona.", imageRes = "https://images-assets.nasa.gov/image/PIA12110/PIA12110~medium.jpg")).toInt()
         val l12 = lessonDao().insert(Lesson(title = "Teleskop Webba", description = "James Webb Space Telescope to najnowocześniejsze narzędzie do obserwacji kosmosu w podczerwieni, pozwalające widzieć pierwsze galaktyki uformowane po Wielkim Wybuchu.", imageRes = "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000494/GSFC_20171208_Archive_e000494~medium.jpg")).toInt()
 

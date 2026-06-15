@@ -23,7 +23,7 @@ class GalleryViewModel : ViewModel() {
     private fun loadImages() {
         val nasaImages = listOf(
             "https://images-assets.nasa.gov/image/PIA12235/PIA12235~thumb.jpg",
-            "https://images-assets.nasa.gov/image/iss040e079433/iss040e079433~thumb.jpg",
+            "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001060/GSFC_20171208_Archive_e001060~orig.jpg",
             "https://images-assets.nasa.gov/image/PIA08653/PIA08653~thumb.jpg",
             "https://images-assets.nasa.gov/image/PIA15416/PIA15416~thumb.jpg",
             "https://images-assets.nasa.gov/image/PIA14451/PIA14451~thumb.jpg",
