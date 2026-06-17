@@ -72,6 +72,10 @@ Celestial Viewport is a native Android application built entirely in **Kotlin** 
 
 ---
 
+## Mockups
+We are providing link for our [figma designs](https://www.figma.com/design/5CuGJ8IjuroDkldiqBjTwb/Untitled?node-id=0-1&t=76hEgdVh9jnUtJy0-1), so you can view them with the greater details
+
+
 ## Tech Stack
 
 ### Core Platform
