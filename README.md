@@ -42,7 +42,7 @@ Celestial Viewport is a native Android application built entirely in **Kotlin** 
 | Target SDK | Android 14 (API 34) |
 | Language | Kotlin 2.0.0 |
 | UI Framework | Jetpack Compose |
-| Architecture | MVVM + Repository + Hilt DI |
+| Architecture | MVVM + Repository |
 | Database | Room 2.6.1 (SQLite) |
 
 ---
@@ -103,14 +103,6 @@ We are providing link for our [figma designs](https://www.figma.com/design/5CuGJ
 | Activity Compose | 1.9.1 |
 | Material Icons Extended | BOM-managed |
 
-### Architecture & DI
-
-| Library | Version |
-|---|---|
-| Hilt Android | 2.51.1 |
-| Hilt Navigation Compose | 1.2.0 |
-| Lifecycle ViewModel Compose | 2.8.4 |
-| Lifecycle Runtime KTX | 2.8.4 |
 
 ### Data
 
@@ -157,12 +149,7 @@ The app strictly follows **MVVM + Repository** pattern:
 │            Data Layer                   │
 │  Room DAOs → SQLite (celestial_viewport)│
 └─────────────────────────────────────────┘
-             ▲
-             │ @Provides via Hilt
-┌───────────┴─────────────────────────────┐
-│          DI Layer (Hilt)                │
-│  DatabaseModule · SingletonComponent    │
-└─────────────────────────────────────────┘
+          
 ```
 
 ---
