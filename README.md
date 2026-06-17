@@ -35,7 +35,6 @@ Space Exploarer is a native Android application built entirely in **Kotlin** wit
 
 | Property | Value |
 |---|---|
-| Package ID | `com.celestial.viewport` |
 | Version | `4.2.0` (versionCode 1) |
 | Min SDK | Android 8.0 (API 26) |
 | Target SDK | Android 14 (API 34) |
@@ -97,10 +96,8 @@ We are providing link for our [figma designs](https://www.figma.com/design/5CuGJ
 | Library | Version |
 |---|---|
 | Jetpack Compose BOM | 2024.08.00 |
-| Material 3 | BOM-managed |
 | Navigation Compose | 2.7.7 |
 | Activity Compose | 1.9.1 |
-| Material Icons Extended | BOM-managed |
 
 
 ### Data
@@ -111,14 +108,8 @@ We are providing link for our [figma designs](https://www.figma.com/design/5CuGJ
 | Room KTX | 2.6.1 |
 | Room Compiler (KSP) | 2.6.1 |
 | Kotlinx Coroutines Android | 1.8.1 |
-| Gson | 2.10.1 |
 
-### Media & Other
 
-| Library | Version |
-|---|---|
-| Coil Compose | 2.6.0 |
-| KSP | 2.0.0-1.0.21 |
 
 ---
 
