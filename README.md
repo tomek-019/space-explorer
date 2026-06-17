@@ -29,7 +29,7 @@
 
 ## Overview
 
-Celestial Viewport is a native Android application built entirely in **Kotlin** with **Jetpack Compose**. It turns astronomy education into a gamified mission-based experience — users read lessons, complete interactive quizzes, earn XP rewards, and compete on a live leaderboard. The app uses a **MVVM + Repository** architecture with **Hilt DI** and **Room SQLite** for type-safe data persistence.
+Celestial Viewport is a native Android application built entirely in **Kotlin** with **Jetpack Compose**. It turns astronomy education into a gamified mission-based experience — users read lessons, complete interactive quizzes, earn XP rewards, and compete on a live leaderboard. The app uses a **MVVM + Repository** architecture with **Room SQLite** for type-safe data persistence.
 
 | Property | Value |
 |---|---|
@@ -39,7 +39,7 @@ Celestial Viewport is a native Android application built entirely in **Kotlin** 
 | Target SDK | Android 14 (API 34) |
 | Language | Kotlin 2.0.0 |
 | UI Framework | Jetpack Compose |
-| Architecture | MVVM + Repository + Hilt DI |
+| Architecture | MVVM + Repository  |
 | Database | Room 2.6.1 (SQLite) |
 
 ---
@@ -61,14 +61,13 @@ Celestial Viewport is a native Android application built entirely in **Kotlin** 
 
 | Screen | Route | ViewModel | Key Behaviour |
 |---|---|---|---|
-| Onboarding | `onboarding` | — | `InfiniteTransition` glow animation, navigates to Dashboard (pops self) |
-| Dashboard | `dashboard` | `DashboardViewModel` | Hero lesson card + lazy lesson list |
-| Explore | `explore` | `ExploreViewModel` | `combine()` Flow for real-time search |
-| Missions | `missions` | `DashboardViewModel` | Completion icons per lesson |
-| Lesson Detail | `lesson/{lessonId}` | `LessonDetailViewModel` | `SavedStateHandle` lessonId, shows quiz button if quiz exists |
+| Welcome | `welcome` | — | `InfiniteTransition` glow animation, navigates to Dashboard (pops self) |
+| Browse | `browse` | `BrowseViewModel` | Hero lesson card + lazy lesson list |
+| Gallery | `gallery` | `GalleryViewModel` | Video + gallery of interstellar pictures |
+| Lesson Detail | `lesson/{lessonId}` | `LessonViewModel` | `SavedStateHandle` lessonId, shows quiz button if quiz exists |
 | Quiz | `quiz/{quizId}` | `QuizViewModel` | `QuizUiState` drives all state; saves result + XP on finish |
-| Quiz Result | `quiz_result/{quizId}/{score}/{total}` | — | Nav args only; Retry or Done actions |
-| Ranks | `ranks` | `RanksViewModel` | Podium top-3 + full leaderboard; current user highlighted |
+| Quiz Result | `quiz_result/{quizId}/{score}/{total}` | 'QuizResultViewModel' | Nav args only; Retry or Done actions |
+| Ranks | `ranks` | `LeaderboardViewModel` | Podium top-3 + full leaderboard; current user highlighted |
 
 ---
 
@@ -99,14 +98,6 @@ NOTE: Those were our first designs, they are broader and more exquisite than we'
 | Activity Compose | 1.9.1 |
 | Material Icons Extended | BOM-managed |
 
-### Architecture & DI
-
-| Library | Version |
-|---|---|
-| Hilt Android | 2.51.1 |
-| Hilt Navigation Compose | 1.2.0 |
-| Lifecycle ViewModel Compose | 2.8.4 |
-| Lifecycle Runtime KTX | 2.8.4 |
 
 ### Data
 
@@ -153,73 +144,9 @@ The app strictly follows **MVVM + Repository** pattern:
 │            Data Layer                   │
 │  Room DAOs → SQLite (celestial_viewport)│
 └─────────────────────────────────────────┘
-             ▲
-             │ @Provides via Hilt
-┌───────────┴─────────────────────────────┐
-│          DI Layer (Hilt)                │
-│  DatabaseModule · SingletonComponent    │
-└─────────────────────────────────────────┘
+
 ```
 
-### Navigation
-
-All routes are defined as sealed subclasses of `Screen`, preventing string typos at call sites. Arguments are typed (`NavType.IntType`) and extracted via `SavedStateHandle` in ViewModels.
-
-```kotlin
-sealed class Screen(val route: String) {
-    object Onboarding   : Screen("onboarding")
-    object Dashboard    : Screen("dashboard")
-    object Explore      : Screen("explore")
-    object Missions     : Screen("missions")
-    object Ranks        : Screen("ranks")
-    object LessonDetail : Screen("lesson/{lessonId}") {
-        fun createRoute(id: Int) = "lesson/$id"
-    }
-    object Quiz         : Screen("quiz/{quizId}") {
-        fun createRoute(id: Int) = "quiz/$id"
-    }
-    object QuizResult   : Screen("quiz_result/{quizId}/{score}/{total}") {
-        fun createRoute(quizId: Int, score: Int, total: Int) = "quiz_result/$quizId/$score/$total"
-    }
-}
-```
-
-### State Management
-
-All UI state flows as `StateFlow<T>` using `SharingStarted.WhileSubscribed(5000)` — keeps flows alive for 5 seconds after the last subscriber disconnects, preventing unnecessary re-queries on configuration changes. Each ViewModel exposes immutable state only; business logic resides exclusively in the Repository layer.
-
-**Example: QuizViewModel**
-
-```kotlin
-@HiltViewModel
-class QuizViewModel @Inject constructor(
-    private val repository: CelestialRepository,
-    savedStateHandle: SavedStateHandle
-) : ViewModel() {
-    
-    private val quizId: Int = savedStateHandle.get<Int>("quizId") ?: -1
-    
-    private val _uiState = MutableStateFlow<QuizUiState>(QuizUiState.Loading)
-    val uiState = _uiState.asStateFlow()
-    
-    init {
-        loadQuiz()
-    }
-    
-    private fun loadQuiz() {
-        viewModelScope.launch {
-            repository.getQuizWithQuestions(quizId)
-                .collect { quizData ->
-                    _uiState.value = QuizUiState.Loaded(quizData)
-                }
-        }
-    }
-    
-    fun submitAnswer(questionId: Int, selectedOption: Int) {
-        // Update state, calculate score, persist result
-    }
-}
-```
 
 ---
 
@@ -415,7 +342,7 @@ Before writing any UI, read `Color.kt` and `Type.kt` to internalise the design t
 ```bash
 # 1. Clone and checkout
 git clone https://github.com/annnw23/android.git
-cd android && git checkout end
+cd android 
 
 # 2. Open CelestialViewport/ as project root in Android Studio
 
@@ -443,7 +370,7 @@ cd android && git checkout end
 - [x] Database seeding on first launch
 - [x] Sealed `Screen` navigation with typed arguments
 - [x] Shared component library (TopBar, BottomNav, GlassCard, CosmicButton, StatChip)
-- [x] All 8 screens implemented and connected
+- [x] All  screens implemented and connected
 - [x] Quiz engine with answer feedback and XP persistence
 
 ### 🔄 etap2 — Persistence & State (planned)
