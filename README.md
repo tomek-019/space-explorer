@@ -200,6 +200,17 @@ Below is the app's navigation flow. All routes are defined as sealed subclasses 
                           └────────────┘
 ```
 
+##  ViewModels
+
+Each main screen has its dedicated ViewModel that manages its state:
+
+* **`BrowseViewModel`**: Manages the list of available missions (lessons), reacting to changes in their completion status within the database.
+* **`LessonViewModel`**: Provides detailed information about the selected lesson and its associated quiz based on the provided ID.
+* **`QuizViewModel`**: Handles the state of the interactive quiz—tracks the current question, verifies answers, and calculates the final score.
+* **`QuizResultViewModel`**: Prepares the data to be displayed after completing the test, informing about success or the need for a retake.
+* **`LeaderboardViewModel`**: Prepares ranking data, aggregating user scores into a clear leaderboard.
+* **`GalleryViewModel`**: Responsible for providing multimedia resources (images and videos) to the gallery section.
+
 ---
 
 ## Project Structure
