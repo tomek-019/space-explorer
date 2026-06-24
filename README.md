@@ -192,15 +192,17 @@ Below is the app's navigation flow. All routes are defined as sealed subclasses 
 ```
 
 ##  ViewModels
-
-Each main screen has its dedicated ViewModel that manages its state:
-
-* **`BrowseViewModel`**: Manages the list of available missions (lessons), reacting to changes in their completion status within the database.
-* **`LessonViewModel`**: Provides detailed information about the selected lesson and its associated quiz based on the provided ID.
-* **`QuizViewModel`**: Handles the state of the interactive quiz—tracks the current question, verifies answers, and calculates the final score.
-* **`QuizResultViewModel`**: Prepares the data to be displayed after completing the test, informing about success or the need for a retake.
-* **`LeaderboardViewModel`**: Prepares ranking data, aggregating user scores into a clear leaderboard.
-* **`GalleryViewModel`**: Responsible for providing multimedia resources (images and videos) to the gallery section.
+ 
+Each main screen has its dedicated ViewModel that manages its state and talks to `SpaceRepository` for anything it needs from Room.
+ 
+* **`BrowseViewModel`** — used on the **Browse** screen (`BrowseScreen`). Manages the list of available missions (lessons), reacting to changes in their completion status within the database. It exposes the lesson list as a `StateFlow<List<Lesson>>` sourced directly from the `lessons` table, and provides `toggleCompleted()` so checking off a lesson flips `isCompleted` in the database — the list re-sorts itself automatically since the underlying query returns a `Flow`.
+* **`LessonViewModel`** — used on the **Lesson Detail** screen (`LessonDetailScreen`). Provides detailed information about the selected lesson and its associated quiz based on the provided ID. Given a `lessonId`, `loadLesson(id)` fetches the matching `Lesson` plus its linked `Quiz` and bundles both into a single `LessonUiState`, which is how the screen knows whether to show a "Start Quiz" button.
+* **`QuizViewModel`** — used on the **Quiz** screen (`QuizScreen`). Handles the state of the interactive quiz—tracks the current question, verifies answers, and calculates the final score. Given a `quizId`, it loads the quiz and its `QuizQuestion` list, then tracks the whole session in-memory via `QuizUiState` (current question index, selected option, collected answers). Scoring happens client-side once the last question is answered — no database write occurs in this ViewModel.
+* **`QuizResultViewModel`** — used on the **Quiz Result** screen (`QuizResultScreen`). Prepares the data to be displayed after completing the test, informing about success or the need for a retake. It takes the username typed in on that screen along with the `quizId`/`score` passed from Quiz, finds-or-creates the matching row in `users`, then inserts the result into `quiz_results`. A `saved` flag flips once that succeeds, which is what triggers navigation to the leaderboard.
+* **`LeaderboardViewModel`** — used on the **Leaderboard / Ranks** screen (`LeaderboardScreen`). Prepares ranking data, aggregating user scores into a clear leaderboard. It exposes the top 10 scores as a `StateFlow<List<LeaderboardItem>>`, backed by a query that joins `quiz_results` with `users` and `quizzes` to attach the username and quiz title to each score.
+* **`GalleryViewModel`** — used on the **Gallery** screen (`GalleryScreen`). Responsible for providing multimedia resources (images and videos) to the gallery section. It doesn't touch the database at all — it holds a hard-coded list of NASA image URLs plus an `isPlaying` flag for video state, exposed as `GalleryUiState`.
+> Welcome has no ViewModel — it's a static animated composable that navigates straight to Browse.
+ 
 
 ---
 
@@ -289,6 +291,18 @@ lessons ──────────────────┐               
                          options (JSON → List<String> via Gson TypeConverter)
                          correctOption
 ```
+
+### Tables ↔ Screens
+
+| Table           | Used on                                | How                                                                                          |
+| --------------- | --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `lessons`       | Browse, Lesson Detail                   | Browse reads the full list and toggles `isCompleted`; Lesson Detail reads one row by `id`     |
+| `quizzes`       | Lesson Detail, Quiz                     | Lesson Detail looks up the quiz tied to a lesson; Quiz reads the quiz row by `id`             |
+| `quiz_questions`| Quiz                                    | Quiz reads every question for the loaded `quizId`                                             |
+| `quiz_results`  | Quiz Result (write), Leaderboard (read) | Quiz Result inserts a row after grading; Leaderboard joins it with `users`/`quizzes` for top-10|
+| `users`         | Quiz Result (write/lookup), Leaderboard (read) | Quiz Result finds-or-creates a user by username; Leaderboard only reads it via the join |
+
+
 
 ### Seed Data (auto-inserted on first launch)
 
